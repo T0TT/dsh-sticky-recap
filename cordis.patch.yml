@@ -1,0 +1,9 @@
+- insert:
+    - id: session-recap
+      name: 'dsh-session-recap'
+      config:
+        enabled: true
+        turns: 2
+        maxInputChars: 4000
+        maxOutputTokens: 600
+        timeoutMs: 45000
