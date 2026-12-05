@@ -1,8 +1,12 @@
+<p align="center"><img src="icon-180.png" width="96" height="96" alt="小纸条"></p>
+
 # 小纸条 · dsh-session-recap
 
 **DeepSeek Harness 的续聊小纸条：切回一个对话时，输入框上方用一句话告诉你「上次停在哪儿、下一步做什么」。**
 
 **0.10.2 · MIT · 开源插件**
+
+[![GitHub release](https://img.shields.io/github/v/release/T0TT/dsh-session-recap)](https://github.com/T0TT/dsh-session-recap/releases) · [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 - **小纸条**：模型在每轮回答结束后写一句「上次停在哪儿、接下来做什么」，显示在输入框上方。它是续聊提示，不复述整段对话。
 - **随手记**：你自己写的备忘，可归属到某一轮。写、查找、跳转和导出都不调用模型；不会把手写文字写进会话日志或送入模型上下文。
