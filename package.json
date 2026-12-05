@@ -1,5 +1,5 @@
 {
-  "name": "dsh-session-recap",
+  "name": "dsh-sticky-recap",
   "version": "0.10.2",
   "description": "Sticky-note recap for DeepSeek Harness: one line above the composer says where the task stopped and what the next move is, so switching between parallel conversations does not cost a re-read.",
   "type": "module",
@@ -28,13 +28,13 @@
     }
   },
   "author": "T0TT",
-  "homepage": "https://github.com/T0TT/dsh-session-recap#readme",
+  "homepage": "https://github.com/T0TT/dsh-sticky-recap#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/T0TT/dsh-session-recap.git"
+    "url": "git+https://github.com/T0TT/dsh-sticky-recap.git"
   },
   "bugs": {
-    "url": "https://github.com/T0TT/dsh-session-recap/issues"
+    "url": "https://github.com/T0TT/dsh-sticky-recap/issues"
   },
   "keywords": [
     "dsh",

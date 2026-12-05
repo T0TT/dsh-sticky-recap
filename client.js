@@ -1,12 +1,12 @@
 /**
- * Browser half of dsh-session-recap ("小纸条").
+ * Browser half of dsh-sticky-recap ("小纸条").
  *
  * Two surfaces:
  *
  * 1. `conversation.input.dock` — the resume line, a full-width band directly
  *    above the composer card. One muted line: where this task stopped and what
  *    the next move is. Generated and cached by the host
- *    (`/api/session-recap`); this half only fetches and renders it.
+ *    (`/api/sticky-recap`); this half only fetches and renders it.
  * 2. `plugins.bundle.config` — the settings card on the Plugins page: on/off,
  *    the own-model queue (providers in fallback order, each with a key and a
  *    list of models), the speed test, diagnostics, how the line looks, and a
@@ -14,7 +14,7 @@
  *    never sees one, only whether it is set.
  */
 window.__ModuleLoader__.load({
-	id: 'dsh-session-recap',
+	id: 'dsh-sticky-recap',
 	factory(require) {
 		// The bundle loader hands the factory only `require`; a module body that
 		// wants CJS exports has to declare its own table (see dsh-synapse's client).
@@ -40,15 +40,15 @@ window.__ModuleLoader__.load({
 		const NS = 'sessionRecap';
 
 		/** Host routes the card talks to. */
-		const SETTINGS_PATH = '/api/session-recap/settings';
-		const STATS_PATH = '/api/session-recap/stats';
-		const BENCH_PATH = '/api/session-recap/bench';
-		const GENERATE_PATH = '/api/session-recap/generate';
-		const HISTORY_PATH = '/api/session-recap/history';
-		const PREFS_PATH = '/api/session-recap/prefs';
-		const BOARD_PATH = '/api/session-recap/board';
-		const MEMO_PATH = '/api/session-recap/memo';
-		const MEMO_SEARCH_PATH = '/api/session-recap/memo-search';
+		const SETTINGS_PATH = '/api/sticky-recap/settings';
+		const STATS_PATH = '/api/sticky-recap/stats';
+		const BENCH_PATH = '/api/sticky-recap/bench';
+		const GENERATE_PATH = '/api/sticky-recap/generate';
+		const HISTORY_PATH = '/api/sticky-recap/history';
+		const PREFS_PATH = '/api/sticky-recap/prefs';
+		const BOARD_PATH = '/api/sticky-recap/board';
+		const MEMO_PATH = '/api/sticky-recap/memo';
+		const MEMO_SEARCH_PATH = '/api/sticky-recap/memo-search';
 
 		// Ephemeral UI intent only: never persisted to a conversation or generated.
 		let memoNavigator = null;
@@ -127,7 +127,7 @@ window.__ModuleLoader__.load({
 		 * keeps it; the settings card and per-conversation state have their own
 		 * files, this one is local to the browser.
 		 */
-		const OUTLINE_BOX_KEY = 'dsh-session-recap.outline-box';
+		const OUTLINE_BOX_KEY = 'dsh-sticky-recap.outline-box';
 		const OUTLINE_DEFAULT_WIDTH = 1040;
 		const OUTLINE_DEFAULT_HEIGHT_RATIO = 0.86;
 		const OUTLINE_MAX_HEIGHT = 880;
@@ -1951,7 +1951,7 @@ window.__ModuleLoader__.load({
 			const tag = 'sessionRecap/styles';
 			if (document.querySelector(`style[data-plugin-css="${tag}"]`) !== null) return () => {};
 			const style = document.createElement('style');
-			style.dataset.plugin = 'dsh-session-recap';
+			style.dataset.plugin = 'dsh-sticky-recap';
 			style.dataset.pluginCss = tag;
 			style.textContent = CSS;
 			document.head.append(style);
@@ -2206,7 +2206,7 @@ window.__ModuleLoader__.load({
 						schedule(5000);
 						return;
 					}
-					fetch(`/api/session-recap?sessionId=${encodeURIComponent(sessionId)}`, {
+					fetch(`/api/sticky-recap?sessionId=${encodeURIComponent(sessionId)}`, {
 						signal: controller.signal,
 						headers: { accept: 'application/json' },
 					})
@@ -3178,7 +3178,7 @@ window.__ModuleLoader__.load({
 					setDetails((previous) => ({ ...previous, [turn]: { ...note, loading: false, error: true } }));
 					return;
 				}
-				fetch(`/api/session-recap/turn?sessionId=${encodeURIComponent(sessionId)}&turn=${encodeURIComponent(turn)}`, {
+				fetch(`/api/sticky-recap/turn?sessionId=${encodeURIComponent(sessionId)}&turn=${encodeURIComponent(turn)}`, {
 					headers: { accept: 'application/json' },
 				})
 					.then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
@@ -4020,7 +4020,7 @@ window.__ModuleLoader__.load({
 
 			/** The two clear buttons post the same route with a different target. */
 			const clear = (what) => {
-				fetch('/api/session-recap/clear', {
+				fetch('/api/sticky-recap/clear', {
 					method: 'POST',
 					headers: { 'content-type': 'application/json' },
 					body: JSON.stringify({ what }),
@@ -4042,7 +4042,7 @@ window.__ModuleLoader__.load({
 						const url = URL.createObjectURL(blob);
 						const link = document.createElement('a');
 						link.href = url;
-						link.download = `session-recap-diagnostics-${Date.now()}.json`;
+						link.download = `sticky-recap-diagnostics-${Date.now()}.json`;
 						document.body?.append(link);
 						link.click();
 						link.remove();
@@ -5286,13 +5286,13 @@ window.__ModuleLoader__.load({
 						memoJumpListeners.clear();
 					}
 				};
-			}, 'session-recap: memo navigation');
-			ctx.effect(() => installStyles(), 'session-recap: styles');
-			ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'session-recap: dictionaries');
+			}, 'sticky-recap: memo navigation');
+			ctx.effect(() => installStyles(), 'sticky-recap: styles');
+			ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'sticky-recap: dictionaries');
 			ctx.slots.inject('conversation.input.dock', () =>
 				ctx.slots.register({
 					name: 'conversation.input.dock',
-					id: 'session-recap',
+					id: 'sticky-recap',
 					order: 5,
 					locale: NS,
 				}, ResumeCard));
@@ -5301,7 +5301,7 @@ window.__ModuleLoader__.load({
 			ctx.slots.inject('plugins.bundle.config', () =>
 				ctx.slots.register({
 					name: 'plugins.bundle.config',
-					key: 'dsh-session-recap',
+					key: 'dsh-sticky-recap',
 					locale: NS,
 				}, SettingsCard));
 		}

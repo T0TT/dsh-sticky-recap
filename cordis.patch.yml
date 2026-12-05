@@ -1,6 +1,6 @@
 - insert:
-    - id: session-recap
-      name: 'dsh-session-recap'
+    - id: sticky-recap
+      name: 'dsh-sticky-recap'
       config:
         enabled: true
         turns: 2

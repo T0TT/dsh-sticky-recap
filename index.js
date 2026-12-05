@@ -1,5 +1,5 @@
 /**
- * Host half of dsh-session-recap ("小纸条").
+ * Host half of dsh-sticky-recap ("小纸条").
  *
  * One job: keep a short "where did this task stop, what is the next move" line
  * for a session, ready before the user switches back to it.
@@ -31,28 +31,28 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 
-export const name = 'session-recap';
+export const name = 'sticky-recap';
 export const inject = ['llm', 'sessions'];
 
 /** Route the browser half reads the cached line from. */
-const ROUTE = '/api/session-recap';
+const ROUTE = '/api/sticky-recap';
 /** Explicit "write the line for the newest turn" route. */
-const GENERATE_ROUTE = '/api/session-recap/generate';
+const GENERATE_ROUTE = '/api/sticky-recap/generate';
 /** Outline/history route: list, plan a backfill, or run one batch. */
-const HISTORY_ROUTE = '/api/session-recap/history';
+const HISTORY_ROUTE = '/api/sticky-recap/history';
 /** One turn's full text, read on demand when a raw row is expanded. */
-const TURN_ROUTE = '/api/session-recap/turn';
+const TURN_ROUTE = '/api/sticky-recap/turn';
 
 /** Per-conversation display state: open, folded (hidden, still written) or muted. */
-const PREFS_ROUTE = '/api/session-recap/prefs';
+const PREFS_ROUTE = '/api/sticky-recap/prefs';
 
 /** User-written notes: independent of recap generation and model context. */
-const MEMO_ROUTE = '/api/session-recap/memo';
+const MEMO_ROUTE = '/api/sticky-recap/memo';
 /** One read-only snapshot per finder open; filtering stays in the client. */
-const MEMO_SEARCH_ROUTE = '/api/session-recap/memo-search';
+const MEMO_SEARCH_ROUTE = '/api/sticky-recap/memo-search';
 
 /** The settings page's read-only conversation board. */
-const BOARD_ROUTE = '/api/session-recap/board';
+const BOARD_ROUTE = '/api/sticky-recap/board';
 
 /** The three per-conversation states; `open` is the default and is never stored. */
 const SESSION_MODES = new Set(['open', 'folded', 'muted']);
@@ -61,19 +61,19 @@ const SESSION_MODES = new Set(['open', 'folded', 'muted']);
 const PREFS_LIMIT = 1000;
 
 /** Route the settings card reads and writes through. */
-const SETTINGS_ROUTE = '/api/session-recap/settings';
+const SETTINGS_ROUTE = '/api/sticky-recap/settings';
 
 /** Route the settings card's "test connection" button posts to. */
-const TEST_ROUTE = '/api/session-recap/test';
+const TEST_ROUTE = '/api/sticky-recap/test';
 
 /** Route the settings card's diagnostics panel reads. */
-const STATS_ROUTE = '/api/session-recap/stats';
+const STATS_ROUTE = '/api/sticky-recap/stats';
 
 /** Route the settings card's speed test posts to. */
-const BENCH_ROUTE = '/api/session-recap/bench';
+const BENCH_ROUTE = '/api/sticky-recap/bench';
 
 /** Route the settings card's clear buttons post to. */
-const CLEAR_ROUTE = '/api/session-recap/clear';
+const CLEAR_ROUTE = '/api/sticky-recap/clear';
 
 /** Generation knobs that stay in the row config (cordis.patch.yml). */
 const DEFAULTS = {
@@ -601,7 +601,7 @@ function resolveStateDir() {
 	const home = process.env.DSH_HOME ?? '';
 	const base = profile !== '' ? path.join(profile, 'plugin-data') : home !== '' ? path.join(home, 'plugin-data') : '';
 	if (base === '') return undefined;
-	const dir = path.join(base, 'dsh-session-recap');
+	const dir = path.join(base, 'dsh-sticky-recap');
 	try {
 		fs.mkdirSync(dir, { recursive: true });
 		return dir;
@@ -927,7 +927,7 @@ async function callChat(options) {
  * @param rawConfig - the row's config, unvalidated.
  */
 export function apply(ctx, rawConfig) {
-	const logger = ctx.logger?.('session-recap') ?? console;
+	const logger = ctx.logger?.('sticky-recap') ?? console;
 	const config = readConfig(rawConfig);
 	const dir = resolveStateDir();
 	/** The settings the card edits; replaced wholesale on every save. */
@@ -1527,7 +1527,7 @@ export function apply(ctx, rawConfig) {
 		}
 		persist();
 		inflight.clear();
-	}, 'session-recap: state');
+	}, 'sticky-recap: state');
 
 	/** Count one call into the diagnostics totals. */
 	const record = (entry) => {
@@ -2031,7 +2031,7 @@ export function apply(ctx, rawConfig) {
 						});
 					},
 				}),
-			'session-recap: route',
+			'sticky-recap: route',
 		);
 
 		// One registration for both methods. Manual notes never touch LLMs,
@@ -2103,7 +2103,7 @@ export function apply(ctx, rawConfig) {
 					}
 				},
 			}),
-			'session-recap: memo route',
+			'sticky-recap: memo route',
 		);
 
 		cctx.effect(
@@ -2113,7 +2113,7 @@ export function apply(ctx, rawConfig) {
 				requestBody: 'buffered',
 				fetch: async () => json(200, await memoSearchReport()),
 			}),
-			'session-recap: memo search route',
+			'sticky-recap: memo search route',
 		);
 
 		// Explicit generation: the card's 「生成」/「更新」 buttons and nothing else.
@@ -2144,7 +2144,7 @@ export function apply(ctx, rawConfig) {
 						}
 					},
 				}),
-			'session-recap: generate route',
+			'sticky-recap: generate route',
 		);
 
 		// Per-conversation display state: the card's × menu writes here. Flipping
@@ -2179,7 +2179,7 @@ export function apply(ctx, rawConfig) {
 						return json(200, { sessionId: id, mode: modeOf(id), memoFolded: memoFoldedOf(id) });
 					},
 				}),
-			'session-recap: prefs route',
+			'sticky-recap: prefs route',
 		);
 
 		// The settings page's conversation board. A read-only snapshot: no
@@ -2200,7 +2200,7 @@ export function apply(ctx, rawConfig) {
 						}
 					},
 				}),
-			'session-recap: board route',
+			'sticky-recap: board route',
 		);
 
 		// Outline history: list the lines, plan a backfill, or run one batch. The
@@ -2306,7 +2306,7 @@ export function apply(ctx, rawConfig) {
 						return json(400, { error: `unknown action "${action}"` });
 					},
 				}),
-			'session-recap: history route',
+			'sticky-recap: history route',
 		);
 
 		// The raw view's rows ask for one turn at a time. The list carries only
@@ -2334,7 +2334,7 @@ export function apply(ctx, rawConfig) {
 						return json(200, { turn, ...turnText(session.snapshotEvents(), turn) });
 					},
 				}),
-			'session-recap: turn route',
+			'sticky-recap: turn route',
 		);
 
 		// One registration per path: the gateway keys exact routes by path and
@@ -2372,7 +2372,7 @@ export function apply(ctx, rawConfig) {
 						return json(200, { settings: publicSettings(settings) });
 					},
 				}),
-			'session-recap: settings route',
+			'sticky-recap: settings route',
 		);
 
 		cctx.effect(
@@ -2383,7 +2383,7 @@ export function apply(ctx, rawConfig) {
 					requestBody: 'buffered',
 					fetch: async () => json(200, statsReport()),
 				}),
-			'session-recap: stats route',
+			'sticky-recap: stats route',
 		);
 
 		cctx.effect(
@@ -2428,7 +2428,7 @@ export function apply(ctx, rawConfig) {
 						}
 					},
 				}),
-			'session-recap: test route',
+			'sticky-recap: test route',
 		);
 
 		// Speed test: one probe per configured model, two at a time, so a long
@@ -2486,7 +2486,7 @@ export function apply(ctx, rawConfig) {
 						return json(200, { rows, error: '' });
 					},
 				}),
-			'session-recap: bench route',
+			'sticky-recap: bench route',
 		);
 
 		// "Clear" buttons: the diagnostics counters, or the cached lines.
@@ -2509,7 +2509,7 @@ export function apply(ctx, rawConfig) {
 						return json(200, { ok: true, what, cached: recaps.size });
 					},
 				}),
-			'session-recap: clear route',
+			'sticky-recap: clear route',
 		);
 	});
 }

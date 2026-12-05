@@ -1,12 +1,12 @@
 <p align="center"><img src="icon-180.png" width="96" height="96" alt="小纸条"></p>
 
-# 小纸条 · dsh-session-recap
+# 小纸条 · dsh-sticky-recap
 
 **DeepSeek Harness 的续聊小纸条：切回一个对话时，输入框上方用一句话告诉你「上次停在哪儿、下一步做什么」。**
 
 **0.10.2 · MIT · 开源插件**
 
-[![GitHub release](https://img.shields.io/github/v/release/T0TT/dsh-session-recap)](https://github.com/T0TT/dsh-session-recap/releases) · [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/T0TT/dsh-sticky-recap)](https://github.com/T0TT/dsh-sticky-recap/releases) · [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 - **小纸条**：模型在每轮回答结束后写一句「上次停在哪儿、接下来做什么」，显示在输入框上方。它是续聊提示，不复述整段对话。
 - **随手记**：你自己写的备忘，可归属到某一轮。写、查找、跳转和导出都不调用模型；不会把手写文字写进会话日志或送入模型上下文。
@@ -17,12 +17,12 @@ A sticky-note recap for DeepSeek Harness. After each turn, a one-line card above
 
 ## 安装
 
-在 DSH 里打开 **插件 → 添加插件**，输入 `github:T0TT/dsh-session-recap`，安装后启用。插件是纯 JavaScript，不需要构建步骤。
+在 DSH 里打开 **插件 → 添加插件**，输入 `github:T0TT/dsh-sticky-recap`，安装后启用。插件是纯 JavaScript，不需要构建步骤。
 
 命令行安装（把 `desktop` 换成你的 profile 名）：
 
 ```sh
-dsh plugin --profile desktop add github:T0TT/dsh-session-recap
+dsh plugin --profile desktop add github:T0TT/dsh-sticky-recap
 ```
 
 安装后按宿主提示刷新页面；宿主侧逻辑变化时需要重启 DSH。在市场收录后，也可以直接在插件市场里搜索「小纸条」。
@@ -110,7 +110,7 @@ dsh plugin --profile desktop add github:T0TT/dsh-session-recap
 
 ## 开发
 
-- 宿主在 `index.js` 注册 `/api/session-recap/*` 路由；客户端 `client.js` 是手写 bundle，不依赖构建。
+- 宿主在 `index.js` 注册 `/api/sticky-recap/*` 路由；客户端 `client.js` 是手写 bundle，不依赖构建。
 - 改宿主路由、默认值、生成或落盘逻辑后重启 DSH；只改客户端样式、文案和交互时刷新页面。
 - 修改前先备份源文件，改后至少在真实页面核对一次；不同 DSH 版本的插槽和会话契约可能不同。
 
