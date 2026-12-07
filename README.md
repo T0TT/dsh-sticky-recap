@@ -6,6 +6,8 @@
 
 [![GitHub release](https://img.shields.io/github/v/release/T0TT/dsh-sticky-recap)](https://github.com/T0TT/dsh-sticky-recap/releases) · [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) · [![Market PR](https://img.shields.io/badge/market-PR%20open-6f42c1)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/21601)
 
+**安装**：DSH → 插件 → 添加插件，贴 [Release 的 `.tgz` 地址](https://github.com/T0TT/dsh-sticky-recap/releases/download/v0.10.2/dsh-sticky-recap-0.10.2.tgz)。不需要本机有 git；完整步骤见[安装](#安装)。
+
 ![小纸条展开、收起并打开全览的演示](docs/demo.gif)
 
 *截图来自隔离演示环境，对话内容为虚构示例。*
