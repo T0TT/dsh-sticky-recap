@@ -1,0 +1,47 @@
+name: 功能建议
+description: 想要新的使用方式、设置项或兼容范围
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先说明“现在卡在哪”，再说明“希望它变成什么样”。小纸条优先做续聊提示和本地随手记，不打算做成完整的会话管理或知识库。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 现在的问题
+      description: 你在什么场景下觉得不方便？现在只能怎么绕过去？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望的做法
+      description: 一两句话即可；不需要先写实现方案。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 试过或考虑过的替代方案（可选）
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 这件事主要属于
+      options:
+        - 小纸条生成
+        - 随手记
+        - 全览 / 历史
+        - 设置 / 诊断
+        - 安装 / 兼容性
+        - 其他
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已经搜索过现有 issue，没有重复。
+          required: true

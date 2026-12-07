@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安装与使用说明
+    url: https://github.com/T0TT/dsh-sticky-recap#readme
+    about: 先看 README 的安装、兼容性和常见行为说明。

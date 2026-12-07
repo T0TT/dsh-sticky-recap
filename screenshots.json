@@ -1,0 +1,16 @@
+{
+  "screenshots": [
+    {
+      "path": "docs/screenshot-conversation.png",
+      "alt": "小纸条贴在输入框上方，显示上次停在和随手记两行"
+    },
+    {
+      "path": "docs/screenshot-overview.png",
+      "alt": "对话大纲按轮查看小纸条和随手记"
+    },
+    {
+      "path": "docs/demo.gif",
+      "alt": "小纸条展开、收起并打开全览的演示"
+    }
+  ]
+}
