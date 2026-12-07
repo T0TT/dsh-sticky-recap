@@ -19,19 +19,27 @@
 
 ## 安装
 
-在 DSH 里打开 **插件 → 添加插件**，输入：
+最稳的方式是直接装 Release 里的 `.tgz`，**不需要本机有 git**。在 DSH 里打开 **插件 → 添加插件**，输入：
 
 ```text
-github:T0TT/dsh-sticky-recap
+https://github.com/T0TT/dsh-sticky-recap/releases/download/v0.10.2/dsh-sticky-recap-0.10.2.tgz
 ```
 
 或在命令行安装（把 `desktop` 换成你的 profile 名）：
 
 ```sh
+dsh plugin --profile desktop add https://github.com/T0TT/dsh-sticky-recap/releases/download/v0.10.2/dsh-sticky-recap-0.10.2.tgz
+```
+
+本机装了 git 时，也可以直接用 GitHub 地址：
+
+```sh
 dsh plugin --profile desktop add github:T0TT/dsh-sticky-recap
 ```
 
-安装后按宿主提示刷新页面；宿主侧逻辑变化时需要重启 DSH。Release 里也提供 `dsh-sticky-recap-0.10.2.tgz`，可直接安装这个文件。**npm 包尚未发布**；市场收录 PR 已提交，等维护者合并后才能在插件市场里直接搜到。
+安装后按宿主提示刷新页面；宿主侧逻辑变化时需要重启 DSH。**npm 包尚未发布**；市场收录 PR 已提交，等维护者合并后才能在插件市场里直接搜到。
+
+> 没装 git 的机器用 `github:` 地址会在 pnpm 解析时失败（`git ls-remote failed`）；这是 pnpm 的依赖解析方式，不是插件代码的问题，改用上面的 `.tgz` 地址即可。
 
 ### 兼容性
 
