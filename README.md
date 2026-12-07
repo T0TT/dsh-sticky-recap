@@ -19,6 +19,12 @@
 - **全览**：按轮查看小纸条和随手记，能跳到对应轮次；批量补历史会先给计划，执行才发请求。
 - **本地优先**：只把插件状态写在 DSH profile 的 `plugin-data` 下；不另起服务，不引入遥测。
 
+和会话统计类插件不同，小纸条不做 token／成本报表；它只保留一句续聊提示和你自己的随手记。
+
+### English
+
+A sticky-note recap for DeepSeek Harness: after each turn, a one-line card above the composer says where the task stopped and what the next move is, so switching between parallel conversations does not cost a re-read. Handwritten notes, per-turn overview, cross-session search and Markdown export are included; those operations never call a model, and handwritten text is not written into the session log or model context. The UI is Chinese-first. Install the release `.tgz` from [Releases](https://github.com/T0TT/dsh-sticky-recap/releases); no local git is required.
+
 ## 安装
 
 最稳的方式是直接装 Release 里的 `.tgz`，**不需要本机有 git**。在 DSH 里打开 **插件 → 添加插件**，输入：
