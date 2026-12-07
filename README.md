@@ -4,9 +4,9 @@
 
 **切回一个对话时，输入框上方用一句话告诉你：上次停在哪儿、下一步做什么。**
 
-[![GitHub release](https://img.shields.io/github/v/release/T0TT/dsh-sticky-recap)](https://github.com/T0TT/dsh-sticky-recap/releases) · [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) · [![Market PR](https://img.shields.io/badge/market-PR%20open-6f42c1)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/21601)
+[![npm](https://img.shields.io/npm/v/dsh-sticky-recap)](https://www.npmjs.com/package/dsh-sticky-recap) · [![GitHub release](https://img.shields.io/github/v/release/T0TT/dsh-sticky-recap)](https://github.com/T0TT/dsh-sticky-recap/releases) · [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) · [![Market PR](https://img.shields.io/badge/market-PR%20open-6f42c1)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/21601)
 
-**安装**：DSH → 插件 → 添加插件，贴 [Release 的 `.tgz` 地址](https://github.com/T0TT/dsh-sticky-recap/releases/download/v0.10.2/dsh-sticky-recap-0.10.2.tgz)。不需要本机有 git；完整步骤见[安装](#安装)。
+**安装**：已发布到 npm。DSH → 插件 → 添加插件，输入 `dsh-sticky-recap`；不需要本机有 git。完整步骤见[安装](#安装)。
 
 ![小纸条展开、收起并打开全览的演示](docs/demo.gif)
 
@@ -23,31 +23,37 @@
 
 ### English
 
-A sticky-note recap for DeepSeek Harness: after each turn, a one-line card above the composer says where the task stopped and what the next move is, so switching between parallel conversations does not cost a re-read. Handwritten notes, per-turn overview, cross-session search and Markdown export are included; those operations never call a model, and handwritten text is not written into the session log or model context. The UI is Chinese-first. Install the release `.tgz` from [Releases](https://github.com/T0TT/dsh-sticky-recap/releases); no local git is required.
+A sticky-note recap for DeepSeek Harness: after each turn, a one-line card above the composer says where the task stopped and what the next move is, so switching between parallel conversations does not cost a re-read. Handwritten notes, per-turn overview, cross-session search and Markdown export are included; those operations never call a model, and handwritten text is not written into the session log or model context. The UI is Chinese-first. Install from npm with `dsh plugin --profile desktop add dsh-sticky-recap`, or use the release `.tgz`; no local git is required.
 
 ## 安装
 
-最稳的方式是直接装 Release 里的 `.tgz`，**不需要本机有 git**。在 DSH 里打开 **插件 → 添加插件**，输入：
+最省事：已发布到 npm（[dsh-sticky-recap](https://www.npmjs.com/package/dsh-sticky-recap)）。在 DSH 里打开 **插件 → 添加插件**，输入：
 
 ```text
-https://github.com/T0TT/dsh-sticky-recap/releases/download/v0.10.2/dsh-sticky-recap-0.10.2.tgz
+dsh-sticky-recap
 ```
 
 或在命令行安装（把 `desktop` 换成你的 profile 名）：
 
 ```sh
-dsh plugin --profile desktop add https://github.com/T0TT/dsh-sticky-recap/releases/download/v0.10.2/dsh-sticky-recap-0.10.2.tgz
+dsh plugin --profile desktop add dsh-sticky-recap
 ```
 
-本机装了 git 时，也可以直接用 GitHub 地址：
+**不需要本机有 git。** 也可以直接装 Release 里的 `.tgz`：
+
+```sh
+dsh plugin --profile desktop add https://github.com/T0TT/dsh-sticky-recap/releases/download/v0.10.3/dsh-sticky-recap-0.10.3.tgz
+```
+
+本机装了 git 时，也支持 GitHub 地址：
 
 ```sh
 dsh plugin --profile desktop add github:T0TT/dsh-sticky-recap
 ```
 
-安装后按宿主提示刷新页面；宿主侧逻辑变化时需要重启 DSH。**npm 包尚未发布**；市场收录 PR 已提交，等维护者合并后才能在插件市场里直接搜到。
+安装后按宿主提示刷新页面；宿主侧逻辑变化时需要重启 DSH。市场收录 PR 已提交，等维护者合并后才能在插件市场里直接搜到。
 
-> 没装 git 的机器用 `github:` 地址会在 pnpm 解析时失败（`git ls-remote failed`）；这是 pnpm 的依赖解析方式，不是插件代码的问题，改用上面的 `.tgz` 地址即可。
+> 没装 git 的机器用 `github:` 地址会在 pnpm 解析时失败（`git ls-remote failed`）；这是 pnpm 的依赖解析方式，不是插件代码的问题，改用 npm 包名或 `.tgz` 地址即可。
 
 ### 兼容性
 
